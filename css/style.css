@@ -14,6 +14,7 @@
   /* Typography */
   --font-family: 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
   --font-family-body: Arial, 'Helvetica Neue', sans-serif;
+  --font-family-brand: 'Nunito', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
   
   /* Font Sizes */
   --fs-xs: 0.75rem;    /* 12px */
@@ -73,8 +74,7 @@ h1, h2, h3, h4, h5, h6,
 .section-title,
 .card-title,
 .block-title,
-.contact-subtitle,
-.brand-text {
+.contact-subtitle {
   font-family: var(--font-family);
   font-weight: 900;
   line-height: 1.1;
@@ -210,12 +210,28 @@ h1, h2, h3, h4, h5, h6,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 80px;
+  height: 100px;
+}
+
+.brand-link {
+  text-decoration: none;
+  transition: all var(--transition-fast);
 }
 
 .brand-text {
-  font-size: var(--fs-2xl);
+  font-family: var(--font-family-brand);
+  font-size: var(--fs-5xl);
+  font-weight: 800;
   color: var(--color-primary);
+  text-transform: none;
+  letter-spacing: -0.03em;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.brand-text:hover {
+  color: #ff6b9d;
+  transform: translateY(-1px);
 }
 
 .nav-menu {
@@ -236,7 +252,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .nav-link:hover {
-  border-bottom-color: var(--color-accent-blue);
+  border-bottom-color: #ff6b9d;
 }
 
 .nav-toggle {
@@ -246,7 +262,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .nav-link.active {
-  border-bottom-color: var(--color-accent-blue);
+  border-bottom-color: #ff6b9d;
 }
 
 /* ===== HERO SECTION ===== */
@@ -254,7 +270,7 @@ h1, h2, h3, h4, h5, h6,
   min-height: 100vh;
   display: flex;
   align-items: center;
-  padding: calc(80px + var(--space-4xl)) 0 var(--space-4xl);
+  padding: calc(100px + var(--space-4xl)) 0 var(--space-4xl);
   position: relative;
   overflow: hidden;
 }
@@ -887,6 +903,21 @@ h1, h2, h3, h4, h5, h6,
   gap: var(--space-xs);
 }
 
+.footer-brand-text {
+  font-family: var(--font-family-brand);
+  font-size: var(--fs-5xl);
+  font-weight: 800;
+  color: var(--color-bg);
+  text-transform: none;
+  letter-spacing: -0.03em;
+  transition: color var(--transition-fast);
+  cursor: pointer;
+}
+
+.footer-brand-text:hover {
+  color: #ff6b9d;
+}
+
 .footer-tagline {
   font-size: var(--fs-base);
   opacity: 0.8;
@@ -908,7 +939,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .footer-link:hover {
-  color: var(--color-accent-blue);
+  color: #ff6b9d;
 }
 
 .footer-bottom {
