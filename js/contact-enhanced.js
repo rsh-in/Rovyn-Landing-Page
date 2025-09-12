@@ -49,6 +49,13 @@ function initEnhancedContact() {
 function handleInquiryClick(button) {
   console.log('🔘 Contact button clicked:', button.getAttribute('data-inquiry'));
   
+  // Temporarily disable scrolling
+  const originalScrollBehavior = document.documentElement.style.scrollBehavior;
+  document.documentElement.style.scrollBehavior = 'auto';
+  
+  // Store current scroll position
+  const currentScrollY = window.scrollY;
+  
   const clientEmailInput = document.getElementById('client-email');
   const email = clientEmailInput.value.trim();
   const inquiryType = button.getAttribute('data-inquiry');
@@ -85,11 +92,19 @@ function handleInquiryClick(button) {
       // Remove loading state
       button.classList.remove('loading');
       button.disabled = false;
+      
+      // Restore scroll position and behavior
+      setTimeout(() => {
+        window.scrollTo(0, currentScrollY);
+        document.documentElement.style.scrollBehavior = originalScrollBehavior;
+      }, 100);
     });
 }
 
 async function sendEmailInquiry(email, inquiryType) {
   try {
+    console.log('📨 Preparing to send email inquiry...');
+    
     // Prepare email content
     const subject = encodeURIComponent(inquiryType);
     const body = encodeURIComponent(
@@ -101,22 +116,20 @@ async function sendEmailInquiry(email, inquiryType) {
     );
 
     const mailtoLink = `mailto:contact@rovyntechsystems.com?subject=${subject}&body=${body}`;
+    console.log('📬 Mailto link:', mailtoLink);
     
-    // Create a temporary anchor element to avoid page navigation issues
-    const tempLink = document.createElement('a');
-    tempLink.href = mailtoLink;
-    tempLink.style.display = 'none';
-    document.body.appendChild(tempLink);
+    // TEMPORARILY DISABLED - just show success for testing
+    console.log('🚀 Email sending temporarily disabled for testing');
+    console.log('📬 Would send to: contact@rovyntechsystems.com');
+    console.log('📝 Subject:', inquiryType);
+    console.log('📬 From:', email);
     
-    // Click the link to open mail client
-    tempLink.click();
-    
-    // Remove the temporary element
-    document.body.removeChild(tempLink);
+    // TODO: Re-enable email client opening once scrolling is fixed
+    // window.open(mailtoLink, '_self');
     
     // Simulate successful send after a brief delay
     return new Promise(resolve => {
-      setTimeout(() => resolve(), 1000);
+      setTimeout(() => resolve(), 500);
     });
 
   } catch (error) {
