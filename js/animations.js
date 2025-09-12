@@ -436,31 +436,124 @@ function initHoverAnimations() {
 
 /* ===== SHAPE ANIMATIONS ===== */
 function initShapeAnimations() {
-  // Continuous floating animation for hero shapes
-  gsap.utils.toArray('.shape').forEach((shape, index) => {
-    gsap.to(shape, {
-      y: `+=${20 + index * 10}`,
-      rotation: `+=${5 + index * 2}`,
-      duration: 3 + index,
-      ease: 'sine.inOut',
-      yoyo: true,
-      repeat: -1,
-      delay: index * 0.5,
-    });
+  // SFCC Cloud floating animation
+  gsap.to('.shape-sfcc-cloud', {
+    y: '+=25',
+    rotation: '+=8',
+    duration: 4,
+    ease: 'sine.inOut',
+    yoyo: true,
+    repeat: -1,
   });
   
-  // Mouse movement parallax for shapes
+  // Professional icon gentle bounce
+  gsap.to('.shape-professional', {
+    y: '+=20',
+    rotation: '-=10',
+    duration: 3.5,
+    ease: 'sine.inOut',
+    yoyo: true,
+    repeat: -1,
+    delay: 0.5,
+  });
+  
+  // Handshake subtle sway
+  gsap.to('.shape-handshake', {
+    y: '+=15',
+    rotation: '+=12',
+    duration: 3,
+    ease: 'sine.inOut',
+    yoyo: true,
+    repeat: -1,
+    delay: 1,
+  });
+  
+  // Lightning speed indicator
+  gsap.to('.shape-lightning', {
+    y: '+=30',
+    rotation: '+=15',
+    duration: 2.5,
+    ease: 'sine.inOut',
+    yoyo: true,
+    repeat: -1,
+    delay: 1.5,
+  });
+  
+  // Enhanced mouse movement parallax for SFCC shapes
   document.addEventListener('mousemove', (e) => {
     const mouseX = (e.clientX / window.innerWidth) - 0.5;
     const mouseY = (e.clientY / window.innerHeight) - 0.5;
     
-    gsap.utils.toArray('.shape').forEach((shape, index) => {
+    // SFCC Cloud - subtle movement
+    gsap.to('.shape-sfcc-cloud', {
+      x: mouseX * 40,
+      y: mouseY * 25,
+      duration: 1.2,
+      ease: 'power2.out'
+    });
+    
+    // Professional - moderate movement
+    gsap.to('.shape-professional', {
+      x: mouseX * 60,
+      y: mouseY * 40,
+      duration: 1,
+      ease: 'power2.out'
+    });
+    
+    // Handshake - smooth movement
+    gsap.to('.shape-handshake', {
+      x: mouseX * 50,
+      y: mouseY * 35,
+      duration: 1.1,
+      ease: 'power2.out'
+    });
+    
+    // Lightning - quick responsive movement
+    gsap.to('.shape-lightning', {
+      x: mouseX * 80,
+      y: mouseY * 50,
+      duration: 0.8,
+      ease: 'power2.out'
+    });
+  });
+  
+  // Hover effects for shapes
+  gsap.utils.toArray('.shape').forEach(shape => {
+    shape.addEventListener('mouseenter', () => {
       gsap.to(shape, {
-        x: mouseX * (50 + index * 20),
-        y: mouseY * (30 + index * 15),
-        duration: 1,
+        scale: 1.1,
+        duration: 0.3,
         ease: 'power2.out'
       });
+      
+      // Animate icon
+      const icon = shape.querySelector('i');
+      if (icon) {
+        gsap.to(icon, {
+          scale: 1.2,
+          rotation: 360,
+          duration: 0.6,
+          ease: 'back.out(1.7)'
+        });
+      }
+    });
+    
+    shape.addEventListener('mouseleave', () => {
+      gsap.to(shape, {
+        scale: 1,
+        duration: 0.3,
+        ease: 'power2.out'
+      });
+      
+      const icon = shape.querySelector('i');
+      if (icon) {
+        gsap.to(icon, {
+          scale: 1,
+          rotation: 0,
+          duration: 0.3,
+          ease: 'power2.out'
+        });
+      }
     });
   });
 }
