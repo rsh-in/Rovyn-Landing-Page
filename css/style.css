@@ -408,56 +408,26 @@ h1, h2, h3, h4, h5, h6,
   50% { transform: scale(1.1); color: var(--color-secondary); }
 }
 
-/* ===== SECONDARY ELEMENTS ===== */
-.shape-code {
-  width: 90px;
-  height: 90px;
-  background-color: var(--color-primary);
-  color: var(--color-bg);
-  top: 10%;
-  left: 40%;
-  transform: rotate(25deg);
-  border-radius: 15px;
-}
-
-.shape-code i,
-.shape-code .shape-label {
-  color: var(--color-bg);
-}
-
-.shape-users {
-  width: 110px;
-  height: 80px;
-  background-color: var(--color-accent-blue);
-  top: 60%;
-  left: 45%;
-  transform: rotate(-25deg);
-  border-radius: 40px;
-}
-
-.shape-users i,
-.shape-users .shape-label {
-  color: var(--color-bg);
-}
+/* ===== REMOVED ELEMENTS FOR CLEANER DESIGN ===== */
 
 .shape-target {
-  width: 85px;
-  height: 85px;
+  width: 100px;
+  height: 100px;
   background-color: var(--color-secondary);
-  top: 25%;
-  right: 5%;
-  transform: rotate(35deg);
+  top: 20%;
+  right: 10%;
+  transform: rotate(25deg);
   border-radius: 50%;
 }
 
 .shape-briefcase {
-  width: 120px;
-  height: 90px;
+  width: 130px;
+  height: 100px;
   background-color: var(--color-enterprise);
-  bottom: 35%;
-  right: 25%;
-  transform: rotate(-8deg);
-  border-radius: 10px;
+  bottom: 30%;
+  left: 35%;
+  transform: rotate(-12deg);
+  border-radius: 12px;
 }
 
 .shape-briefcase i,
@@ -465,35 +435,15 @@ h1, h2, h3, h4, h5, h6,
   color: var(--color-bg);
 }
 
-/* ===== ACCENT ELEMENTS ===== */
-.shape-clock {
-  width: 75px;
-  height: 75px;
-  background-color: var(--color-bg);
-  border: 3px solid var(--color-secondary);
-  top: 40%;
-  left: 15%;
-  transform: rotate(-40deg);
-  border-radius: 50%;
-}
-
-.shape-clock i {
-  color: var(--color-secondary);
-  animation: clock-tick 2s ease-in-out infinite;
-}
-
-@keyframes clock-tick {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(15deg); }
-}
+/* ===== ACCENT ELEMENTS (STREAMLINED) ===== */
 
 .shape-award {
-  width: 80px;
-  height: 95px;
+  width: 90px;
+  height: 105px;
   background-color: var(--color-accent-purple);
-  bottom: 45%;
-  left: 5%;
-  transform: rotate(15deg);
+  bottom: 20%;
+  right: 35%;
+  transform: rotate(18deg);
   border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
 }
 
@@ -502,35 +452,7 @@ h1, h2, h3, h4, h5, h6,
   color: var(--color-bg);
 }
 
-.shape-network {
-  width: 95px;
-  height: 70px;
-  background-color: var(--color-bg);
-  border: 3px solid var(--color-accent-blue);
-  top: 55%;
-  right: 8%;
-  transform: rotate(20deg);
-  border-radius: 35px;
-}
-
-.shape-network i {
-  color: var(--color-accent-blue);
-}
-
-.shape-rocket {
-  width: 70px;
-  height: 100px;
-  background-color: var(--color-secondary);
-  bottom: 15%;
-  right: 40%;
-  transform: rotate(-15deg);
-  border-radius: 35px 35px 10px 10px;
-}
-
-.shape-rocket i,
-.shape-rocket .shape-label {
-  color: var(--color-primary);
-}
+/* Removed network and rocket shapes for cleaner design */
 
 /* Scroll Indicator */
 .scroll-indicator {
@@ -996,46 +918,20 @@ h1, h2, h3, h4, h5, h6,
     height: 70px;
   }
   
-  /* Secondary elements - mobile */
-  .shape-code {
-    width: 60px;
-    height: 60px;
-  }
-  
-  .shape-users {
-    width: 80px;
-    height: 60px;
-  }
-  
+  /* Supporting elements - mobile (streamlined) */
   .shape-target {
-    width: 60px;
-    height: 60px;
+    width: 70px;
+    height: 70px;
   }
   
   .shape-briefcase {
-    width: 80px;
-    height: 65px;
-  }
-  
-  /* Accent elements - mobile */
-  .shape-clock {
-    width: 55px;
-    height: 55px;
+    width: 90px;
+    height: 70px;
   }
   
   .shape-award {
-    width: 55px;
-    height: 65px;
-  }
-  
-  .shape-network {
-    width: 70px;
-    height: 50px;
-  }
-  
-  .shape-rocket {
-    width: 50px;
-    height: 70px;
+    width: 65px;
+    height: 75px;
   }
   
   .shape i {
