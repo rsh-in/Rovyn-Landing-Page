@@ -203,13 +203,13 @@ function addLoadingStyles() {
     }
     
     .email-input.invalid {
-      border-color: #ef4444;
-      box-shadow: 4px 4px 0px rgba(239, 68, 68, 0.3);
+      border-color: #ef4444 !important;
+      box-shadow: 4px 4px 0px rgba(239, 68, 68, 0.3) !important;
     }
     
     .email-input.valid {
-      border-color: var(--color-secondary);
-      box-shadow: 4px 4px 0px var(--color-secondary);
+      border-color: var(--color-secondary) !important;
+      box-shadow: 4px 4px 0px var(--color-secondary) !important;
     }
   `;
   document.head.appendChild(style);
