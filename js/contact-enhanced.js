@@ -18,12 +18,17 @@ function initEnhancedContact() {
     return;
   }
 
-  // Add event listeners to contact buttons
-  contactButtons.forEach(button => {
+  // Add event listeners to contact buttons with capture=true for priority
+  contactButtons.forEach((button, index) => {
+    console.log(`🔗 Adding event listener to button ${index + 1}: ${button.getAttribute('data-inquiry')}`);
     button.addEventListener('click', function(e) {
+      console.log('🚫 Preventing default and stopping propagation');
       e.preventDefault(); // Prevent any default button behavior
+      e.stopPropagation(); // Stop event from bubbling up
+      e.stopImmediatePropagation(); // Stop other listeners on same element
       handleInquiryClick(this);
-    });
+      return false; // Extra prevention
+    }, true); // Use capture phase for priority
   });
 
   // Email input validation on blur
@@ -42,10 +47,14 @@ function initEnhancedContact() {
 }
 
 function handleInquiryClick(button) {
+  console.log('🔘 Contact button clicked:', button.getAttribute('data-inquiry'));
+  
   const clientEmailInput = document.getElementById('client-email');
   const email = clientEmailInput.value.trim();
   const inquiryType = button.getAttribute('data-inquiry');
 
+  console.log('📧 Email value:', email);
+  
   // Validate email first
   if (!validateEmail(email)) {
     // Focus on email input and show error

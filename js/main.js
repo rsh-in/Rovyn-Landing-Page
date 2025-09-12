@@ -96,7 +96,7 @@ function updateActiveNavLink() {
 
 /* ===== SMOOTH SCROLLING ===== */
 function initSmoothScrolling() {
-  const links = document.querySelectorAll('a[href^="#"]');
+  const links = document.querySelectorAll('a[href^="#"]:not(.contact-btn)');
   
   links.forEach(link => {
     link.addEventListener('click', function(e) {
