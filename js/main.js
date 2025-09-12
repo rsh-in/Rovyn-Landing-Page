@@ -191,6 +191,10 @@ console.log(
   'color: #10B981; font-size: 14px; font-weight: bold;'
 );
 console.log(
-  '%cNeubrutalism design • Performance optimized • Mobile responsive',
+  '%cNeubrutalism design • Collision detection • Performance optimized • Mobile responsive',
   'color: #6366F1; font-size: 12px;'
+);
+console.log(
+  '%c🏀 Hero elements bounce apart after 5 seconds of overlapping!',
+  'color: #10B981; font-size: 11px; font-style: italic;'
 );

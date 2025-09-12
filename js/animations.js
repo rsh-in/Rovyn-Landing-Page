@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', function() {
   initScrollAnimations();
   initHoverAnimations();
   initShapeAnimations();
+  initCollisionDetection();
 });
 
 /* ===== HERO ANIMATIONS ===== */
@@ -699,4 +700,153 @@ function staggerAnimation(elements, options = {}) {
       ease: settings.ease
     }
   );
+}
+
+/* ===== COLLISION DETECTION & BOUNCE SYSTEM ===== */
+function initCollisionDetection() {
+  const shapes = gsap.utils.toArray('.shape');
+  const collisionData = new Map();
+  const OVERLAP_THRESHOLD = 5000; // 5 seconds in milliseconds
+  const BOUNCE_FORCE = 50; // Pixels to bounce away
+  
+  // Check collisions every 100ms
+  setInterval(() => {
+    checkCollisions(shapes, collisionData);
+  }, 100);
+  
+  function checkCollisions(shapes, collisionData) {
+    const currentTime = Date.now();
+    
+    // Check all pairs of shapes
+    for (let i = 0; i < shapes.length; i++) {
+      for (let j = i + 1; j < shapes.length; j++) {
+        const shape1 = shapes[i];
+        const shape2 = shapes[j];
+        const pairKey = `${i}-${j}`;
+        
+        if (isOverlapping(shape1, shape2)) {
+          // Elements are overlapping
+          if (!collisionData.has(pairKey)) {
+            // First time overlapping - record the start time
+            collisionData.set(pairKey, currentTime);
+          } else {
+            // Check if they've been overlapping for more than 5 seconds
+            const overlapStartTime = collisionData.get(pairKey);
+            if (currentTime - overlapStartTime >= OVERLAP_THRESHOLD) {
+              // Trigger bounce!
+              console.log(`🏀 Bounce triggered! Elements have been overlapping for ${(currentTime - overlapStartTime)/1000}s`);
+              bounceApart(shape1, shape2);
+              // Reset the timer
+              collisionData.set(pairKey, currentTime + 3000); // Prevent immediate re-bounce
+            }
+          }
+        } else {
+          // Not overlapping - remove from tracking
+          collisionData.delete(pairKey);
+        }
+      }
+    }
+  }
+  
+  function isOverlapping(element1, element2) {
+    const rect1 = element1.getBoundingClientRect();
+    const rect2 = element2.getBoundingClientRect();
+    
+    // Add some padding to make collision detection more forgiving
+    const padding = 20;
+    
+    return !(
+      rect1.right < rect2.left + padding ||
+      rect1.left > rect2.right - padding ||
+      rect1.bottom < rect2.top + padding ||
+      rect1.top > rect2.bottom - padding
+    );
+  }
+  
+  function bounceApart(element1, element2) {
+    const rect1 = element1.getBoundingClientRect();
+    const rect2 = element2.getBoundingClientRect();
+    
+    // Calculate centers
+    const center1 = {
+      x: rect1.left + rect1.width / 2,
+      y: rect1.top + rect1.height / 2
+    };
+    const center2 = {
+      x: rect2.left + rect2.width / 2,
+      y: rect2.top + rect2.height / 2
+    };
+    
+    // Calculate direction vector from element2 to element1
+    const dx = center1.x - center2.x;
+    const dy = center1.y - center2.y;
+    const distance = Math.sqrt(dx * dx + dy * dy);
+    
+    if (distance === 0) return; // Avoid division by zero
+    
+    // Normalize direction vector
+    const normalizedDx = dx / distance;
+    const normalizedDy = dy / distance;
+    
+    // Create bounce animations with elastic effect
+    const bounceTimeline1 = gsap.timeline();
+    const bounceTimeline2 = gsap.timeline();
+    
+    // Element 1 bounces away from element 2
+    bounceTimeline1
+      .to(element1, {
+        x: `+=${normalizedDx * BOUNCE_FORCE}`,
+        y: `+=${normalizedDy * BOUNCE_FORCE}`,
+        rotation: `+=${normalizedDx * 15}`, // Add rotation based on direction
+        duration: 0.4,
+        ease: 'back.out(1.7)',
+      })
+      .to(element1, {
+        x: `+=${normalizedDx * -10}`, // Small bounce back
+        y: `+=${normalizedDy * -10}`,
+        rotation: `+=${normalizedDx * -5}`,
+        duration: 0.3,
+        ease: 'power2.out',
+      })
+      .to(element1, {
+        x: 0, // Return to original relative position
+        y: 0,
+        rotation: 0,
+        duration: 2,
+        ease: 'power2.inOut',
+      });
+    
+    // Element 2 bounces away from element 1 (opposite direction)
+    bounceTimeline2
+      .to(element2, {
+        x: `+=${-normalizedDx * BOUNCE_FORCE}`,
+        y: `+=${-normalizedDy * BOUNCE_FORCE}`,
+        rotation: `+=${-normalizedDx * 15}`,
+        duration: 0.4,
+        ease: 'back.out(1.7)',
+      })
+      .to(element2, {
+        x: `+=${-normalizedDx * -10}`,
+        y: `+=${-normalizedDy * -10}`,
+        rotation: `+=${-normalizedDx * -5}`,
+        duration: 0.3,
+        ease: 'power2.out',
+      })
+      .to(element2, {
+        x: 0,
+        y: 0,
+        rotation: 0,
+        duration: 2,
+        ease: 'power2.inOut',
+      });
+    
+    // Add some visual feedback - brief scale effect
+    gsap.to([element1, element2], {
+      scale: 1.1,
+      duration: 0.1,
+      yoyo: true,
+      repeat: 1,
+      ease: 'power2.inOut'
+    });
+  }
 }
