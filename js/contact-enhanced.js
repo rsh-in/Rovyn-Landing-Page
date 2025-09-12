@@ -19,10 +19,8 @@ function initEnhancedContact() {
   }
 
   // Add event listeners to contact buttons with capture=true for priority
-  contactButtons.forEach((button, index) => {
-    console.log(`🔗 Adding event listener to button ${index + 1}: ${button.getAttribute('data-inquiry')}`);
+  contactButtons.forEach(button => {
     button.addEventListener('click', function(e) {
-      console.log('🚫 Preventing default and stopping propagation');
       e.preventDefault(); // Prevent any default button behavior
       e.stopPropagation(); // Stop event from bubbling up
       e.stopImmediatePropagation(); // Stop other listeners on same element
@@ -47,20 +45,9 @@ function initEnhancedContact() {
 }
 
 function handleInquiryClick(button) {
-  console.log('🔘 Contact button clicked:', button.getAttribute('data-inquiry'));
-  
-  // Temporarily disable scrolling
-  const originalScrollBehavior = document.documentElement.style.scrollBehavior;
-  document.documentElement.style.scrollBehavior = 'auto';
-  
-  // Store current scroll position
-  const currentScrollY = window.scrollY;
-  
   const clientEmailInput = document.getElementById('client-email');
   const email = clientEmailInput.value.trim();
   const inquiryType = button.getAttribute('data-inquiry');
-
-  console.log('📧 Email value:', email);
   
   // Validate email first
   if (!validateEmail(email)) {
@@ -92,19 +79,11 @@ function handleInquiryClick(button) {
       // Remove loading state
       button.classList.remove('loading');
       button.disabled = false;
-      
-      // Restore scroll position and behavior
-      setTimeout(() => {
-        window.scrollTo(0, currentScrollY);
-        document.documentElement.style.scrollBehavior = originalScrollBehavior;
-      }, 100);
     });
 }
 
 async function sendEmailInquiry(email, inquiryType) {
   try {
-    console.log('📨 Preparing to send email inquiry...');
-    
     // Prepare email content
     const subject = encodeURIComponent(inquiryType);
     const body = encodeURIComponent(
@@ -116,16 +95,25 @@ async function sendEmailInquiry(email, inquiryType) {
     );
 
     const mailtoLink = `mailto:contact@rovyntechsystems.com?subject=${subject}&body=${body}`;
-    console.log('📬 Mailto link:', mailtoLink);
     
-    // TEMPORARILY DISABLED - just show success for testing
-    console.log('🚀 Email sending temporarily disabled for testing');
-    console.log('📬 Would send to: contact@rovyntechsystems.com');
-    console.log('📝 Subject:', inquiryType);
-    console.log('📬 From:', email);
-    
-    // TODO: Re-enable email client opening once scrolling is fixed
-    // window.open(mailtoLink, '_self');
+    // Use a non-navigating method to open email client
+    try {
+      // Create invisible anchor and click it immediately
+      const tempAnchor = document.createElement('a');
+      tempAnchor.href = mailtoLink;
+      tempAnchor.style.display = 'none';
+      tempAnchor.target = '_blank'; // This might help prevent navigation
+      
+      // Add to DOM, click, and remove immediately
+      document.body.appendChild(tempAnchor);
+      tempAnchor.click();
+      document.body.removeChild(tempAnchor);
+      
+      // Email client opened successfully
+    } catch (error) {
+      // Fallback method
+      window.open(mailtoLink);
+    }
     
     // Simulate successful send after a brief delay
     return new Promise(resolve => {
