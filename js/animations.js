@@ -438,8 +438,8 @@ function initHoverAnimations() {
 function initShapeAnimations() {
   // SFCC Cloud floating animation
   gsap.to('.shape-sfcc-cloud', {
-    y: '+=25',
-    rotation: '+=8',
+    y: '+=30',
+    rotation: '+=10',
     duration: 4,
     ease: 'sine.inOut',
     yoyo: true,
@@ -448,8 +448,8 @@ function initShapeAnimations() {
   
   // Professional icon gentle bounce
   gsap.to('.shape-professional', {
-    y: '+=20',
-    rotation: '-=10',
+    y: '+=24',
+    rotation: '-=12',
     duration: 3.5,
     ease: 'sine.inOut',
     yoyo: true,
@@ -457,15 +457,15 @@ function initShapeAnimations() {
     delay: 0.5,
   });
   
-  // Handshake subtle sway
-  gsap.to('.shape-handshake', {
-    y: '+=15',
-    rotation: '+=12',
-    duration: 3,
+  // Lightning speed indicator
+  gsap.to('.shape-lightning', {
+    y: '+=36',
+    rotation: '+=18',
+    duration: 2.5,
     ease: 'sine.inOut',
     yoyo: true,
     repeat: -1,
-    delay: 1,
+    delay: 1.5,
   });
   
   // Lightning speed indicator
@@ -481,8 +481,8 @@ function initShapeAnimations() {
   
   // Supporting Elements Animations (Streamlined)
   gsap.to('.shape-target', {
-    y: '+=25',
-    rotation: '+=20',
+    y: '+=30',
+    rotation: '+=24',
     duration: 3.2,
     ease: 'sine.inOut',
     yoyo: true,
@@ -491,8 +491,8 @@ function initShapeAnimations() {
   });
   
   gsap.to('.shape-briefcase', {
-    y: '+=22',
-    rotation: '+=15',
+    y: '+=26',
+    rotation: '+=18',
     duration: 3.8,
     ease: 'sine.inOut',
     yoyo: true,
@@ -501,8 +501,8 @@ function initShapeAnimations() {
   });
   
   gsap.to('.shape-award', {
-    y: '+=28',
-    rotation: '+=12',
+    y: '+=34',
+    rotation: '+=15',
     duration: 3.5,
     ease: 'sine.inOut',
     yoyo: true,
@@ -517,25 +517,25 @@ function initShapeAnimations() {
     
     // SFCC Cloud - subtle movement
     gsap.to('.shape-sfcc-cloud', {
-      x: mouseX * 40,
-      y: mouseY * 25,
+      x: mouseX * 48,
+      y: mouseY * 30,
       duration: 1.2,
       ease: 'power2.out'
     });
     
     // Professional - moderate movement
     gsap.to('.shape-professional', {
-      x: mouseX * 60,
-      y: mouseY * 40,
+      x: mouseX * 72,
+      y: mouseY * 48,
       duration: 1,
       ease: 'power2.out'
     });
     
-    // Handshake - smooth movement
-    gsap.to('.shape-handshake', {
-      x: mouseX * 50,
-      y: mouseY * 35,
-      duration: 1.1,
+    // Lightning - quick responsive movement
+    gsap.to('.shape-lightning', {
+      x: mouseX * 96,
+      y: mouseY * 60,
+      duration: 0.8,
       ease: 'power2.out'
     });
     
@@ -549,22 +549,22 @@ function initShapeAnimations() {
     
     // Supporting Elements Parallax (Streamlined)
     gsap.to('.shape-target', {
-      x: mouseX * 65,
-      y: mouseY * 45,
+      x: mouseX * 78,
+      y: mouseY * 54,
       duration: 0.9,
       ease: 'power2.out'
     });
     
     gsap.to('.shape-briefcase', {
-      x: mouseX * 45,
-      y: mouseY * 35,
+      x: mouseX * 54,
+      y: mouseY * 42,
       duration: 1.2,
       ease: 'power2.out'
     });
     
     gsap.to('.shape-award', {
-      x: mouseX * 55,
-      y: mouseY * 40,
+      x: mouseX * 66,
+      y: mouseY * 48,
       duration: 1.0,
       ease: 'power2.out'
     });
