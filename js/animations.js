@@ -510,6 +510,16 @@ function initShapeAnimations() {
     delay: 1.2,
   });
   
+  gsap.to('.shape-shield', {
+    y: '+=28',
+    rotation: '+=20',
+    duration: 2.8,
+    ease: 'sine.inOut',
+    yoyo: true,
+    repeat: -1,
+    delay: 0.6,
+  });
+  
   // Enhanced mouse movement parallax for SFCC shapes
   document.addEventListener('mousemove', (e) => {
     const mouseX = (e.clientX / window.innerWidth) - 0.5;
@@ -566,6 +576,13 @@ function initShapeAnimations() {
       x: mouseX * 66,
       y: mouseY * 48,
       duration: 1.0,
+      ease: 'power2.out'
+    });
+    
+    gsap.to('.shape-shield', {
+      x: mouseX * 60,
+      y: mouseY * 45,
+      duration: 1.1,
       ease: 'power2.out'
     });
   });
