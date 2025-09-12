@@ -305,20 +305,26 @@
                         </div>
                         
                         <div class="contact-options">
+                            <!-- Email Input Field -->
+                            <div class="email-input-section">
+                                <label for="client-email" class="email-input-label">YOUR EMAIL ADDRESS</label>
+                                <input type="email" id="client-email" class="email-input" placeholder="Enter your email address" required>
+                            </div>
+                            
                             <p class="options-text">Choose your inquiry type:</p>
                             <div class="contact-buttons">
-                                <a href="mailto:hire@rovyntechsystems.com?subject=Enterprise SFCC Staffing Inquiry" class="contact-btn">
+                                <button class="contact-btn" data-inquiry="Enterprise SFCC Staffing Inquiry">
                                     <i data-lucide="handshake"></i>
                                     <span>Enterprise Sales</span>
-                                </a>
-                                <a href="mailto:hire@rovyntechsystems.com?subject=SFCC Staffing Request" class="contact-btn">
+                                </button>
+                                <button class="contact-btn" data-inquiry="SFCC Staffing Request">
                                     <i data-lucide="users"></i>
                                     <span>Staffing Request</span>
-                                </a>
-                                <a href="mailto:hire@rovyntechsystems.com?subject=URGENT: SFCC Placement Needed" class="contact-btn urgent">
+                                </button>
+                                <button class="contact-btn urgent" data-inquiry="URGENT: SFCC Placement Needed">
                                     <i data-lucide="zap"></i>
                                     <span>Urgent Placement</span>
-                                </a>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -356,8 +362,17 @@
         </div>
     </footer>
 
+    <!-- Notification Toast -->
+    <div class="notification-toast" id="notification-toast">
+        <div class="notification-content">
+            <i data-lucide="check-circle" class="notification-icon"></i>
+            <span class="notification-message" id="notification-message">Email inquiry sent successfully!</span>
+        </div>
+    </div>
+
     <!-- JavaScript -->
     <script src="js/main.js"></script>
     <script src="js/animations.js"></script>
+    <script src="js/contact-enhanced.js"></script>
 </body>
 </html>
