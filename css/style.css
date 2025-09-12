@@ -2,12 +2,14 @@
 
 /* ===== CSS VARIABLES ===== */
 :root {
-  /* Colors - Professional Neubrutalism */
+  /* Colors - Enterprise Neubrutalism */
   --color-bg: #FFFFFF;
   --color-primary: #000000;
-  --color-accent-blue: #0066FF;
+  --color-accent-blue: #0066FF;  /* Salesforce Blue */
   --color-accent-purple: #6366F1;
-  --color-secondary: #10B981;
+  --color-secondary: #10B981;  /* Success/Action Green */
+  --color-enterprise: #1B3B73;  /* Deep Enterprise Blue */
+  --color-muted: #6B7280;      /* Muted text for subtle content */
   
   /* Typography */
   --font-family: 'Arial Black', 'Helvetica Neue', Arial, sans-serif;

@@ -1,7 +1,7 @@
 # Rovyn Company Website - Project Requirements Document
 
 ## Project Overview
-A modern, single-page landing website for Rovyn company designed to showcase what the company is about, services offered, and provide contact information for potential customers.
+A modern, single-page landing website for Rovyn, an Enterprise Salesforce Commerce Cloud (SFCC) Staffing company. The site targets enterprise businesses requiring skilled SFCC contract professionals and showcases Rovyn's expertise in providing top-tier SFCC talent on-demand.
 
 ## Technical Specifications
 
@@ -36,24 +36,25 @@ A modern, single-page landing website for Rovyn company designed to showcase wha
 
 ### Page Sections
 1. **Hero Section**
-   - Company tagline
-   - Bold visual introduction
-   - Strong call-to-action
+   - Enterprise SFCC staffing value proposition
+   - Emphasis on speed and quality of talent delivery
+   - Clear CTA for staffing needs assessment
 
 2. **About/What We Do**
-   - Company mission and vision
-   - Core values and approach
-   - Brief company story
+   - SFCC specialization and expertise
+   - Staffing approach and methodology
+   - Track record in enterprise SFCC projects
 
-3. **Services/Products**
-   - Key offerings
-   - Service highlights
-   - Value propositions
+3. **Services/Staffing Solutions**
+   - SFCC Developers (Frontend/Backend)
+   - Solution Architects
+   - Technical Consultants
+   - Project Managers
 
-4. **Contact Information**
-   - Email links (no forms initially)
-   - Business contact details
-   - Location if applicable
+4. **Contact/Get Started**
+   - Enterprise sales contact
+   - Staffing inquiry process
+   - Quick consultation booking
 
 ## Interactive Features
 
@@ -148,6 +149,17 @@ A modern, single-page landing website for Rovyn company designed to showcase wha
 - [ ] Deployment preparation
 - [ ] Documentation completion
 
+## Target Audience
+- **Primary**: Enterprise companies running SFCC implementations
+- **Secondary**: Digital agencies with SFCC projects
+- **Tertiary**: Mid-market companies scaling their SFCC operations
+
+## Key Messaging
+- **Speed**: "Deploy SFCC talent in days, not months"
+- **Quality**: "Enterprise-grade professionals with proven SFCC expertise"
+- **Specialization**: "100% focused on Salesforce Commerce Cloud"
+- **Reliability**: "Trusted by Fortune 500 companies"
+
 ## Notes and Decisions Log
 - **Date**: 2025-09-12
 - **Decision**: Chose simple static setup over build tools for simplicity
@@ -156,6 +168,8 @@ A modern, single-page landing website for Rovyn company designed to showcase wha
 - **Decision**: Single-page scrolling for seamless user experience
 - **Decision**: GSAP chosen for high-quality animations
 - **Decision**: Lucide icons for consistent, modern iconography
+- **Update**: 2025-09-12 - Pivoted to Enterprise SFCC Staffing focus
+- **Business Model**: Contract staffing for Salesforce Commerce Cloud professionals
 
 ---
 

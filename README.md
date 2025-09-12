@@ -1,6 +1,6 @@
-# Rovyn Company Website
+# Rovyn - Enterprise SFCC Staffing
 
-A modern, neubrutalism-style landing page for Rovyn company built with vanilla HTML, CSS, and JavaScript.
+A modern, neubrutalism-style landing page for Rovyn, an Enterprise Salesforce Commerce Cloud (SFCC) Staffing company. Built with vanilla HTML, CSS, and JavaScript.
 
 ## Project Structure
 
@@ -55,10 +55,10 @@ Rovyn-Site-New/
 
 ## Sections
 
-1. **Hero** - Company introduction and tagline
-2. **About** - What Rovyn does
-3. **Services** - Products and services offered
-4. **Contact** - Contact information
+1. **Hero** - Enterprise SFCC staffing value proposition
+2. **About** - SFCC specialization and staffing expertise
+3. **Services** - SFCC professional categories (Developers, Architects, Consultants, PMs)
+4. **Contact** - Enterprise sales and staffing requests
 
 ## Features
 
@@ -76,6 +76,13 @@ Rovyn-Site-New/
 - Safari (latest)
 - Edge (latest)
 
+## Business Focus
+
+Rovyn specializes in providing contract SFCC professionals to enterprise companies:
+- **Target Market**: Fortune 500 companies, digital agencies, mid-market enterprises
+- **Specialty**: Salesforce Commerce Cloud (B2C Commerce, Order Management, Einstein AI)
+- **Value Proposition**: Deploy expert SFCC talent in days, not months
+
 ## License
 
-Private project for Rovyn company.
+Private project for Rovyn Enterprise SFCC Staffing.
