@@ -707,7 +707,7 @@ function initCollisionDetection() {
   const shapes = gsap.utils.toArray('.shape');
   const collisionData = new Map();
   const OVERLAP_THRESHOLD = 2000; // 2 seconds in milliseconds
-  const BOUNCE_FORCE = 50; // Pixels to bounce away
+  const BOUNCE_FORCE = 80; // Pixels to bounce away (increased for better separation)
   
   // Check collisions every 100ms
   setInterval(() => {
@@ -752,8 +752,8 @@ function initCollisionDetection() {
     const rect1 = element1.getBoundingClientRect();
     const rect2 = element2.getBoundingClientRect();
     
-    // Add some padding to make collision detection more forgiving
-    const padding = 20;
+    // Add larger padding for earlier collision detection and better spacing
+    const padding = 60;
     
     return !(
       rect1.right < rect2.left + padding ||
@@ -797,14 +797,14 @@ function initCollisionDetection() {
       .to(element1, {
         x: `+=${normalizedDx * BOUNCE_FORCE}`,
         y: `+=${normalizedDy * BOUNCE_FORCE}`,
-        rotation: `+=${normalizedDx * 15}`, // Add rotation based on direction
+        rotation: `+=${normalizedDx * 20}`, // Add rotation based on direction (increased)
         duration: 0.4,
         ease: 'back.out(1.7)',
       })
       .to(element1, {
-        x: `+=${normalizedDx * -10}`, // Small bounce back
-        y: `+=${normalizedDy * -10}`,
-        rotation: `+=${normalizedDx * -5}`,
+        x: `+=${normalizedDx * -15}`, // Small bounce back (increased proportionally)
+        y: `+=${normalizedDy * -15}`,
+        rotation: `+=${normalizedDx * -8}`,
         duration: 0.3,
         ease: 'power2.out',
       })
@@ -821,14 +821,14 @@ function initCollisionDetection() {
       .to(element2, {
         x: `+=${-normalizedDx * BOUNCE_FORCE}`,
         y: `+=${-normalizedDy * BOUNCE_FORCE}`,
-        rotation: `+=${-normalizedDx * 15}`,
+        rotation: `+=${-normalizedDx * 20}`,
         duration: 0.4,
         ease: 'back.out(1.7)',
       })
       .to(element2, {
-        x: `+=${-normalizedDx * -10}`,
-        y: `+=${-normalizedDy * -10}`,
-        rotation: `+=${-normalizedDx * -5}`,
+        x: `+=${-normalizedDx * -15}`,
+        y: `+=${-normalizedDy * -15}`,
+        rotation: `+=${-normalizedDx * -8}`,
         duration: 0.3,
         ease: 'power2.out',
       })
