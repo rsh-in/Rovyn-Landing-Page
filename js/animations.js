@@ -479,6 +479,88 @@ function initShapeAnimations() {
     delay: 1.5,
   });
   
+  // Secondary Elements Animations
+  gsap.to('.shape-code', {
+    y: '+=18',
+    rotation: '+=20',
+    duration: 3.2,
+    ease: 'sine.inOut',
+    yoyo: true,
+    repeat: -1,
+    delay: 2,
+  });
+  
+  gsap.to('.shape-users', {
+    y: '+=22',
+    rotation: '-=18',
+    duration: 3.8,
+    ease: 'sine.inOut',
+    yoyo: true,
+    repeat: -1,
+    delay: 0.8,
+  });
+  
+  gsap.to('.shape-target', {
+    y: '+=25',
+    rotation: '+=25',
+    duration: 2.8,
+    ease: 'sine.inOut',
+    yoyo: true,
+    repeat: -1,
+    delay: 1.2,
+  });
+  
+  gsap.to('.shape-briefcase', {
+    y: '+=20',
+    rotation: '+=12',
+    duration: 4.2,
+    ease: 'sine.inOut',
+    yoyo: true,
+    repeat: -1,
+    delay: 0.3,
+  });
+  
+  // Accent Elements Animations
+  gsap.to('.shape-clock', {
+    y: '+=15',
+    rotation: '-=30',
+    duration: 2.2,
+    ease: 'sine.inOut',
+    yoyo: true,
+    repeat: -1,
+    delay: 2.5,
+  });
+  
+  gsap.to('.shape-award', {
+    y: '+=28',
+    rotation: '+=8',
+    duration: 3.5,
+    ease: 'sine.inOut',
+    yoyo: true,
+    repeat: -1,
+    delay: 1.8,
+  });
+  
+  gsap.to('.shape-network', {
+    y: '+=20',
+    rotation: '-=22',
+    duration: 3.0,
+    ease: 'sine.inOut',
+    yoyo: true,
+    repeat: -1,
+    delay: 0.5,
+  });
+  
+  gsap.to('.shape-rocket', {
+    y: '+=35',
+    rotation: '+=18',
+    duration: 2.5,
+    ease: 'sine.inOut',
+    yoyo: true,
+    repeat: -1,
+    delay: 1.0,
+  });
+  
   // Enhanced mouse movement parallax for SFCC shapes
   document.addEventListener('mousemove', (e) => {
     const mouseX = (e.clientX / window.innerWidth) - 0.5;
@@ -513,6 +595,64 @@ function initShapeAnimations() {
       x: mouseX * 80,
       y: mouseY * 50,
       duration: 0.8,
+      ease: 'power2.out'
+    });
+    
+    // Secondary Elements Parallax
+    gsap.to('.shape-code', {
+      x: mouseX * 45,
+      y: mouseY * 30,
+      duration: 0.9,
+      ease: 'power2.out'
+    });
+    
+    gsap.to('.shape-users', {
+      x: mouseX * 55,
+      y: mouseY * 35,
+      duration: 1.0,
+      ease: 'power2.out'
+    });
+    
+    gsap.to('.shape-target', {
+      x: mouseX * 70,
+      y: mouseY * 45,
+      duration: 0.7,
+      ease: 'power2.out'
+    });
+    
+    gsap.to('.shape-briefcase', {
+      x: mouseX * 35,
+      y: mouseY * 25,
+      duration: 1.3,
+      ease: 'power2.out'
+    });
+    
+    // Accent Elements Parallax
+    gsap.to('.shape-clock', {
+      x: mouseX * 60,
+      y: mouseY * 40,
+      duration: 0.8,
+      ease: 'power2.out'
+    });
+    
+    gsap.to('.shape-award', {
+      x: mouseX * 40,
+      y: mouseY * 30,
+      duration: 1.1,
+      ease: 'power2.out'
+    });
+    
+    gsap.to('.shape-network', {
+      x: mouseX * 65,
+      y: mouseY * 45,
+      duration: 0.9,
+      ease: 'power2.out'
+    });
+    
+    gsap.to('.shape-rocket', {
+      x: mouseX * 75,
+      y: mouseY * 50,
+      duration: 0.6,
       ease: 'power2.out'
     });
   });
