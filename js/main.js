@@ -195,7 +195,7 @@ console.log(
   'color: #6366F1; font-size: 12px;'
 );
 console.log(
-  '%c🏀 Hero elements bounce apart after 2 seconds of overlapping!',
+  '%c🏀 Smart bounce timing: Lightning & Shield (2s) | Others (4s)',
   'color: #10B981; font-size: 11px; font-style: italic;'
 );
 console.log(

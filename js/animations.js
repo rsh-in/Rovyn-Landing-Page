@@ -707,7 +707,16 @@ function staggerAnimation(elements, options = {}) {
 function initCollisionDetection() {
   const shapes = gsap.utils.toArray('.shape');
   const collisionData = new Map();
-  const OVERLAP_THRESHOLD = 2000; // 2 seconds in milliseconds
+  // Element-specific overlap thresholds
+  const getOverlapThreshold = (element) => {
+    const className = element.className;
+    // Lightning and Shield get 2-second threshold (faster bounce)
+    if (className.includes('shape-lightning') || className.includes('shape-shield')) {
+      return 2000; // 2 seconds
+    }
+    // All other elements get 4-second threshold
+    return 4000; // 4 seconds
+  };
   const BOUNCE_FORCE = 80; // Pixels to bounce away (increased for better separation)
   
   // Check collisions every 100ms
@@ -731,11 +740,18 @@ function initCollisionDetection() {
             // First time overlapping - record the start time
             collisionData.set(pairKey, currentTime);
           } else {
-            // Check if they've been overlapping for more than 5 seconds
+            // Check if they've been overlapping for their specific threshold time
             const overlapStartTime = collisionData.get(pairKey);
-            if (currentTime - overlapStartTime >= OVERLAP_THRESHOLD) {
+            const threshold1 = getOverlapThreshold(shape1);
+            const threshold2 = getOverlapThreshold(shape2);
+            // Use the shorter threshold between the two elements
+            const effectiveThreshold = Math.min(threshold1, threshold2);
+            
+            if (currentTime - overlapStartTime >= effectiveThreshold) {
               // Trigger bounce!
-              console.log(`🏀 Bounce triggered! Elements have been overlapping for ${(currentTime - overlapStartTime)/1000}s`);
+              const overlapDuration = (currentTime - overlapStartTime) / 1000;
+              const thresholdUsed = effectiveThreshold / 1000;
+              console.log(`🏀 Bounce triggered! Elements overlapped for ${overlapDuration.toFixed(1)}s (threshold: ${thresholdUsed}s)`);
               bounceApart(shape1, shape2);
               // Reset the timer
               collisionData.set(pairKey, currentTime + 3000); // Prevent immediate re-bounce
@@ -1049,5 +1065,5 @@ function initDraggableSystem() {
   });
   
   // Add visual instructions
-  console.log('🎮 Hero elements are now draggable! Drag to reposition, double-click to reset.');
+  console.log('🎮 Hero elements are draggable! Lightning & Shield bounce faster (2s), others slower (4s).');
 }
