@@ -198,3 +198,7 @@ console.log(
   '%c🏀 Hero elements bounce apart after 2 seconds of overlapping!',
   'color: #10B981; font-size: 11px; font-style: italic;'
 );
+console.log(
+  '%c🎮 Drag hero elements to reposition them! Double-click to reset.',
+  'color: #0066FF; font-size: 11px; font-style: italic;'
+);

@@ -317,6 +317,17 @@ h1, h2, h3, h4, h5, h6,
   justify-content: center;
   gap: var(--space-sm);
   transition: all var(--transition-base);
+  cursor: grab;
+  user-select: none;
+}
+
+.shape:active,
+.shape.dragging {
+  cursor: grabbing;
+  box-shadow: var(--shadow-brutal-lg);
+  transform: scale(1.05) !important;
+  z-index: 1000;
+  filter: brightness(1.1);
 }
 
 .shape i {

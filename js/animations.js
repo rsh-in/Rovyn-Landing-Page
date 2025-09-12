@@ -1,7 +1,7 @@
 /* GSAP Animations - Rovyn Website */
 
-// Register GSAP ScrollTrigger plugin
-gsap.registerPlugin(ScrollTrigger);
+// Register GSAP plugins
+gsap.registerPlugin(ScrollTrigger, Draggable);
 
 // Initialize animations when DOM is loaded
 document.addEventListener('DOMContentLoaded', function() {
@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', function() {
   initHoverAnimations();
   initShapeAnimations();
   initCollisionDetection();
+  initDraggableSystem();
 });
 
 /* ===== HERO ANIMATIONS ===== */
@@ -849,4 +850,204 @@ function initCollisionDetection() {
       ease: 'power2.inOut'
     });
   }
+}
+
+/* ===== DRAGGABLE SYSTEM ===== */
+function initDraggableSystem() {
+  const shapes = gsap.utils.toArray('.shape');
+  const heroVisual = document.querySelector('.hero-visual');
+  
+  if (!heroVisual) return;
+  
+  // Get boundary constraints
+  const getBounds = () => {
+    const rect = heroVisual.getBoundingClientRect();
+    const padding = 50; // Keep elements inside with padding
+    return {
+      minX: padding,
+      maxX: rect.width - padding,
+      minY: padding,
+      maxY: rect.height - padding
+    };
+  };
+  
+  // Initialize draggable for each shape
+  shapes.forEach((shape, index) => {
+    let originalAnimation; // Store reference to original floating animation
+    
+    const draggableInstance = Draggable.create(shape, {
+      type: 'x,y',
+      bounds: heroVisual,
+      edgeResistance: 0.8,
+      inertia: true,
+      
+      // Store original position for reset functionality
+      onPress: function() {
+        shape.classList.add('dragging');
+        
+        // Pause floating animations while dragging
+        gsap.killTweensOf(shape);
+        
+        // Add visual feedback
+        gsap.to(shape, {
+          scale: 1.1,
+          duration: 0.2,
+          ease: 'power2.out'
+        });
+      },
+      
+      onDrag: function() {
+        // Update collision detection during drag
+        shape.style.zIndex = 1000;
+      },
+      
+      onRelease: function() {
+        shape.classList.remove('dragging');
+        
+        // Restore normal scale
+        gsap.to(shape, {
+          scale: 1,
+          duration: 0.3,
+          ease: 'back.out(1.7)'
+        });
+        
+        // Reset z-index after a delay
+        setTimeout(() => {
+          shape.style.zIndex = '';
+        }, 500);
+        
+        // Resume floating animations after release
+        resumeFloatingAnimation(shape, index);
+      },
+      
+      // Snap to bounds if outside
+      snap: function(value) {
+        const bounds = getBounds();
+        return Math.max(bounds.minX, Math.min(bounds.maxX, value));
+      }
+    });
+    
+    // Store draggable instance for later reference
+    shape.draggableInstance = draggableInstance[0];
+  });
+  
+  // Function to resume floating animations
+  function resumeFloatingAnimation(shape, index) {
+    const className = shape.className.split(' ').find(cls => cls.startsWith('shape-'));
+    
+    // Resume specific floating animations based on element type
+    switch(className) {
+      case 'shape-sfcc-cloud':
+        gsap.to(shape, {
+          y: '+=30',
+          rotation: '+=10',
+          duration: 4,
+          ease: 'sine.inOut',
+          yoyo: true,
+          repeat: -1
+        });
+        break;
+        
+      case 'shape-professional':
+        gsap.to(shape, {
+          y: '+=24',
+          rotation: '-=12',
+          duration: 3.5,
+          ease: 'sine.inOut',
+          yoyo: true,
+          repeat: -1,
+          delay: 0.5
+        });
+        break;
+        
+      case 'shape-lightning':
+        gsap.to(shape, {
+          y: '+=36',
+          rotation: '+=18',
+          duration: 2.5,
+          ease: 'sine.inOut',
+          yoyo: true,
+          repeat: -1,
+          delay: 1.5
+        });
+        break;
+        
+      case 'shape-target':
+        gsap.to(shape, {
+          y: '+=30',
+          rotation: '+=24',
+          duration: 3.2,
+          ease: 'sine.inOut',
+          yoyo: true,
+          repeat: -1,
+          delay: 0.8
+        });
+        break;
+        
+      case 'shape-briefcase':
+        gsap.to(shape, {
+          y: '+=26',
+          rotation: '+=18',
+          duration: 3.8,
+          ease: 'sine.inOut',
+          yoyo: true,
+          repeat: -1,
+          delay: 0.3
+        });
+        break;
+        
+      case 'shape-award':
+        gsap.to(shape, {
+          y: '+=34',
+          rotation: '+=15',
+          duration: 3.5,
+          ease: 'sine.inOut',
+          yoyo: true,
+          repeat: -1,
+          delay: 1.2
+        });
+        break;
+        
+      case 'shape-shield':
+        gsap.to(shape, {
+          y: '+=28',
+          rotation: '+=20',
+          duration: 2.8,
+          ease: 'sine.inOut',
+          yoyo: true,
+          repeat: -1,
+          delay: 0.6
+        });
+        break;
+    }
+  }
+  
+  // Add double-click to reset position functionality
+  shapes.forEach(shape => {
+    shape.addEventListener('dblclick', function() {
+      // Kill current animations
+      gsap.killTweensOf(shape);
+      
+      // Get original position from CSS
+      const computedStyle = window.getComputedStyle(shape);
+      const originalX = 0;
+      const originalY = 0;
+      
+      // Animate back to original position
+      gsap.to(shape, {
+        x: originalX,
+        y: originalY,
+        duration: 0.8,
+        ease: 'back.out(1.7)',
+        onComplete: () => {
+          // Resume floating animation
+          const index = Array.from(shapes).indexOf(shape);
+          resumeFloatingAnimation(shape, index);
+        }
+      });
+    });
+  });
+  
+  // Add visual instructions
+  console.log('🎮 Hero elements are now draggable! Drag to reposition, double-click to reset.');
 }
