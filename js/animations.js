@@ -706,7 +706,7 @@ function staggerAnimation(elements, options = {}) {
 function initCollisionDetection() {
   const shapes = gsap.utils.toArray('.shape');
   const collisionData = new Map();
-  const OVERLAP_THRESHOLD = 5000; // 5 seconds in milliseconds
+  const OVERLAP_THRESHOLD = 2000; // 2 seconds in milliseconds
   const BOUNCE_FORCE = 50; // Pixels to bounce away
   
   // Check collisions every 100ms
